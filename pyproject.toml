@@ -1,10 +1,33 @@
 [project]
 name = "nextion-mcp"
 version = "0.1.0"
-description = "MCP server for Nextion Editor UI automation, asset generation, and live serial display control"
+description = "Nextion MCP server for Nextion Editor UI automation, UI asset generation, and live serial HMI display control"
+authors = [{ name = "NumanDemirhan" }]
 license = "MIT"
 license-files = ["LICENSE"]
-keywords = ["mcp", "nextion", "hmi", "embedded", "automation", "serial"]
+keywords = [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "nextion",
+    "nextion-editor",
+    "hmi",
+    "embedded",
+    "automation",
+    "serial",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Embedded Systems",
+    "Topic :: System :: Hardware",
+]
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = [
@@ -14,6 +37,12 @@ dependencies = [
     "comtypes>=1.4.0; sys_platform == 'win32'",
     "pywin32>=306; sys_platform == 'win32'",
 ]
+
+[project.urls]
+Homepage = "https://github.com/NumanDemirhan/nextion-mcp"
+Repository = "https://github.com/NumanDemirhan/nextion-mcp"
+Issues = "https://github.com/NumanDemirhan/nextion-mcp/issues"
+Releases = "https://github.com/NumanDemirhan/nextion-mcp/releases"
 
 [project.scripts]
 nextion-mcp = "nextion_mcp.server:main"
