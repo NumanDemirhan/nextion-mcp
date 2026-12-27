@@ -1,5 +1,10 @@
 # nextion-mcp
 
+[![CI](https://github.com/NumanDemirhan/nextion-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/NumanDemirhan/nextion-mcp/actions/workflows/ci.yml)
+[![Sürüm](https://img.shields.io/github/v/release/NumanDemirhan/nextion-mcp)](https://github.com/NumanDemirhan/nextion-mcp/releases)
+[![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](pyproject.toml)
+[![Lisans: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+
 [English](README.md) | **Türkçe**
 
 Aşağıdaki üç yeteneği tek bir **stdio** MCP sunucusunda birleştiren proje:
