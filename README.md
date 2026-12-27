@@ -2,6 +2,7 @@
 
 [![CI](https://github.com/NumanDemirhan/nextion-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/NumanDemirhan/nextion-mcp/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/NumanDemirhan/nextion-mcp)](https://github.com/NumanDemirhan/nextion-mcp/releases)
+[![PyPI](https://img.shields.io/pypi/v/nextion-mcp)](https://pypi.org/project/nextion-mcp/)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](pyproject.toml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
@@ -26,6 +27,20 @@ A unified **stdio** Model Context Protocol (MCP) server for:
 
 ## Installation
 
+Run directly from [PyPI](https://pypi.org/project/nextion-mcp/) with [`uvx`](https://docs.astral.sh/uv/) (recommended):
+
+```bash
+uvx nextion-mcp
+```
+
+Or install with `pip`:
+
+```bash
+pip install nextion-mcp
+```
+
+From source:
+
 ```bash
 git clone https://github.com/NumanDemirhan/nextion-mcp.git
 cd nextion-mcp
@@ -49,7 +64,7 @@ If no AI API key is configured, use `nextion_asset_generate_ui` for free local P
 
 ## MCP Client Configuration
 
-Replace `C:/path/to/nextion-mcp` with the absolute path to your cloned repository.
+Using PyPI with `uvx` (no clone required). For a local source clone, use `"command": "uv"` with `"args": ["--directory", "C:/path/to/nextion-mcp", "run", "nextion-mcp"]`.
 
 ### Antigravity (`~/.gemini/config/mcp_config.json`)
 
@@ -57,8 +72,8 @@ Replace `C:/path/to/nextion-mcp` with the absolute path to your cloned repositor
 {
   "mcpServers": {
     "nextion": {
-      "command": "uv",
-      "args": ["--directory", "C:/path/to/nextion-mcp", "run", "nextion-mcp"]
+      "command": "uvx",
+      "args": ["nextion-mcp"]
     }
   }
 }
@@ -70,8 +85,8 @@ Replace `C:/path/to/nextion-mcp` with the absolute path to your cloned repositor
 {
   "mcpServers": {
     "nextion": {
-      "command": "uv",
-      "args": ["--directory", "C:/path/to/nextion-mcp", "run", "nextion-mcp"]
+      "command": "uvx",
+      "args": ["nextion-mcp"]
     }
   }
 }
@@ -83,8 +98,8 @@ Replace `C:/path/to/nextion-mcp` with the absolute path to your cloned repositor
 {
   "mcpServers": {
     "nextion": {
-      "command": "uv",
-      "args": ["--directory", "C:/path/to/nextion-mcp", "run", "nextion-mcp"]
+      "command": "uvx",
+      "args": ["nextion-mcp"]
     }
   }
 }

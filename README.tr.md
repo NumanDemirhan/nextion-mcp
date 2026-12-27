@@ -2,6 +2,7 @@
 
 [![CI](https://github.com/NumanDemirhan/nextion-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/NumanDemirhan/nextion-mcp/actions/workflows/ci.yml)
 [![Sürüm](https://img.shields.io/github/v/release/NumanDemirhan/nextion-mcp)](https://github.com/NumanDemirhan/nextion-mcp/releases)
+[![PyPI](https://img.shields.io/pypi/v/nextion-mcp)](https://pypi.org/project/nextion-mcp/)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](pyproject.toml)
 [![Lisans: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
@@ -26,6 +27,20 @@ Aşağıdaki üç yeteneği tek bir **stdio** MCP sunucusunda birleştiren proje
 
 ## Kurulum
 
+[PyPI](https://pypi.org/project/nextion-mcp/) üzerinden [`uvx`](https://docs.astral.sh/uv/) ile doğrudan çalıştırabilirsiniz (önerilen):
+
+```bash
+uvx nextion-mcp
+```
+
+Veya `pip` ile kurabilirsiniz:
+
+```bash
+pip install nextion-mcp
+```
+
+Kaynaktan kurulum:
+
 ```bash
 git clone https://github.com/NumanDemirhan/nextion-mcp.git
 cd nextion-mcp
@@ -49,7 +64,7 @@ Herhangi bir AI API anahtarı tanımlı değilse ücretsiz yerel `nextion_asset_
 
 ## MCP İstemci Yapılandırması
 
-`C:/path/to/nextion-mcp` yolunu kendi klonladığınız proje klasörünün tam yoluyla değiştirin.
+PyPI üzerinden `uvx` ile (klonlama gerektirmez). Yerel kaynak klonu için `"command": "uv"` ve `"args": ["--directory", "C:/path/to/nextion-mcp", "run", "nextion-mcp"]` kullanabilirsiniz.
 
 ### Antigravity (`~/.gemini/config/mcp_config.json`)
 
@@ -57,8 +72,8 @@ Herhangi bir AI API anahtarı tanımlı değilse ücretsiz yerel `nextion_asset_
 {
   "mcpServers": {
     "nextion": {
-      "command": "uv",
-      "args": ["--directory", "C:/path/to/nextion-mcp", "run", "nextion-mcp"]
+      "command": "uvx",
+      "args": ["nextion-mcp"]
     }
   }
 }
@@ -70,8 +85,8 @@ Herhangi bir AI API anahtarı tanımlı değilse ücretsiz yerel `nextion_asset_
 {
   "mcpServers": {
     "nextion": {
-      "command": "uv",
-      "args": ["--directory", "C:/path/to/nextion-mcp", "run", "nextion-mcp"]
+      "command": "uvx",
+      "args": ["nextion-mcp"]
     }
   }
 }
@@ -83,8 +98,8 @@ Herhangi bir AI API anahtarı tanımlı değilse ücretsiz yerel `nextion_asset_
 {
   "mcpServers": {
     "nextion": {
-      "command": "uv",
-      "args": ["--directory", "C:/path/to/nextion-mcp", "run", "nextion-mcp"]
+      "command": "uvx",
+      "args": ["nextion-mcp"]
     }
   }
 }
