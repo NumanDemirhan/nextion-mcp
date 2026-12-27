@@ -150,10 +150,10 @@ Replace `C:/path/to/nextion-mcp` with the absolute path to your cloned repositor
 
 ## Notes & Troubleshooting
 
-- **Owner-drawn controls & Editor versions**: Nextion Editor `1.68.2` uses custom DevComponents DotNetBar controls. Toolbars, tabs, dialogs, `Output` (`RichEdit20W`), `Attribute` dropdown (`ComboBox`), and `PrintWindow` screenshots are directly accessible; custom-drawn rows inside `Toolbox`, `Page`, `Attribute/DataGridView`, or `Event` code panes may vary across versions or DPI scales. Use `nextion_editor_screenshot` + `nextion_editor_click_at`/`nextion_editor_send_keys` as visual fallbacks when needed, and see [CONTRIBUTING.md](CONTRIBUTING.md) to add an `EditorProfile`.
+- **Owner-drawn controls & Editor versions**: Nextion Editor `1.68.2` uses custom DevComponents DotNetBar controls. Toolbars, tabs, dialogs, `Output` (`RichEdit20W`), `Attribute` dropdown (`ComboBox`), and `PrintWindow` screenshots are directly accessible; custom-drawn rows inside `Toolbox`, `Page`, `Attribute/DataGridView`, or `Event` code panes may vary across versions or DPI scales. Use `nextion_editor_screenshot` + `nextion_editor_click_at`/`nextion_editor_send_keys` as visual fallbacks when needed (or add a custom `EditorProfile` in `src/nextion_mcp/editor/controller.py`).
 - **Serial `bkcmd` mode**: Nextion defaults to `bkcmd=2` (errors only). Send `bkcmd=3` if you want explicit `0x01` ACKs for every command; `ack_received: false` is normal under `bkcmd=0` or `2`.
 - **Encoding (Turkish / extended Latin)**: Default is `utf-8`. Set `encoding="cp1254"` (or another codec matching your Nextion font) when needed.
-- **Safety**: Back up `.HMI` files before automating bulk edits. See [SECURITY.md](SECURITY.md).
+- **Safety**: Back up `.HMI` files before automating bulk edits, run only with trusted AI clients (editor tools drive local desktop UI and clipboard), and never commit `.env`.
 
 ## Development
 

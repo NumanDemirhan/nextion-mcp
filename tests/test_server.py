@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import subprocess
 import sys
+import threading
 from pathlib import Path
 from typing import Any
 
@@ -262,41 +263,60 @@ async def test_server_returns_clean_error_dicts() -> None:
 
 def test_stdio_jsonrpc_smoke() -> None:
     repo_root = Path(__file__).resolve().parent.parent
-    requests = [
-        {
-            "jsonrpc": "2.0",
-            "id": 1,
-            "method": "initialize",
-            "params": {
-                "protocolVersion": "2024-11-05",
-                "capabilities": {},
-                "clientInfo": {"name": "pytest-smoke", "version": "0.1.0"},
-            },
+    init_req = {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "initialize",
+        "params": {
+            "protocolVersion": "2024-11-05",
+            "capabilities": {},
+            "clientInfo": {"name": "pytest-smoke", "version": "0.1.0"},
         },
-        {"jsonrpc": "2.0", "method": "notifications/initialized"},
-        {"jsonrpc": "2.0", "id": 2, "method": "tools/list", "params": {}},
-    ]
-    payload = "\n".join(json.dumps(req) for req in requests) + "\n"
+    }
+    initialized_notif = {"jsonrpc": "2.0", "method": "notifications/initialized"}
+    list_req = {"jsonrpc": "2.0", "id": 2, "method": "tools/list", "params": {}}
 
-    proc = subprocess.run(
+    with subprocess.Popen(
         [sys.executable, "-m", "nextion_mcp.server"],
-        input=payload,
+        stdin=subprocess.PIPE,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
         text=True,
-        capture_output=True,
         cwd=repo_root,
-        timeout=15,
-        check=False,
-    )
-    assert proc.returncode == 0, f"stderr: {proc.stderr}"
+    ) as proc:
+        assert proc.stdin is not None and proc.stdout is not None and proc.stderr is not None
+        watchdog = threading.Timer(15.0, proc.kill)
+        watchdog.start()
+        try:
+            proc.stdin.write(json.dumps(init_req) + "\n")
+            proc.stdin.flush()
+            init_line = proc.stdout.readline().strip()
+            assert init_line, "Missing initialize response from stdio server"
 
-    stdout_lines = [line for line in proc.stdout.splitlines() if line.strip()]
-    assert len(stdout_lines) == 2, f"Unexpected stdout lines: {stdout_lines!r}"
+            proc.stdin.write(json.dumps(initialized_notif) + "\n")
+            proc.stdin.write(json.dumps(list_req) + "\n")
+            proc.stdin.flush()
+            list_line = proc.stdout.readline().strip()
+            assert list_line, "Missing tools/list response from stdio server"
 
-    parsed = [json.loads(line) for line in stdout_lines]
-    by_id = {msg["id"]: msg for msg in parsed}
-    assert by_id[1]["result"]["serverInfo"]["name"] == "nextion-mcp"
-    assert by_id[1]["result"]["serverInfo"]["version"] == __version__
-    tool_names = {tool["name"] for tool in by_id[2]["result"]["tools"]}
+            proc.stdin.close()
+            stderr = proc.stderr.read()
+            returncode = proc.wait(timeout=15)
+        finally:
+            watchdog.cancel()
+            if proc.poll() is None:
+                proc.kill()
+                proc.wait(timeout=5)
+
+    assert returncode == 0, f"stderr: {stderr}"
+
+    init_msg = json.loads(init_line)
+    list_msg = json.loads(list_line)
+    assert init_msg["id"] == 1
+    assert init_msg["result"]["serverInfo"]["name"] == "nextion-mcp"
+    assert init_msg["result"]["serverInfo"]["version"] == __version__
+    assert list_msg["id"] == 2
+    tool_names = {tool["name"] for tool in list_msg["result"]["tools"]}
     assert tool_names == EXPECTED_TOOLS
 
 

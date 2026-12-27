@@ -150,10 +150,10 @@ Herhangi bir AI API anahtarı tanımlı değilse ücretsiz yerel `nextion_asset_
 
 ## Notlar ve Sorun Giderme
 
-- **Özel çizimli kontroller ve sürüm farkları**: Nextion Editor `1.68.2` DevComponents DotNetBar kullanır. Araç çubukları, sekmeler, diyaloglar, `Output` (`RichEdit20W`), `Attribute` açılır listesi (`ComboBox`) ve `PrintWindow` görüntüleri doğrudan erişilebilir; `Toolbox`, `Page`, `Attribute/DataGridView` ve `Event` kodu gibi özel çizimli alanlar sürüm ve DPI ölçeğine göre değişebilir. Gerekirse `nextion_editor_screenshot` + `nextion_editor_click_at`/`nextion_editor_send_keys` yedek yollarını kullanabilir, yeni sürüm profili için [CONTRIBUTING.md](CONTRIBUTING.md) dosyasına bakabilirsiniz.
+- **Özel çizimli kontroller ve sürüm farkları**: Nextion Editor `1.68.2` DevComponents DotNetBar kullanır. Araç çubukları, sekmeler, diyaloglar, `Output` (`RichEdit20W`), `Attribute` açılır listesi (`ComboBox`) ve `PrintWindow` görüntüleri doğrudan erişilebilir; `Toolbox`, `Page`, `Attribute/DataGridView` ve `Event` kodu gibi özel çizimli alanlar sürüm ve DPI ölçeğine göre değişebilir. Gerekirse `nextion_editor_screenshot` + `nextion_editor_click_at`/`nextion_editor_send_keys` yedek yollarını kullanabilirsiniz (veya `src/nextion_mcp/editor/controller.py` içinde özel bir `EditorProfile` tanımlayabilirsiniz).
 - **Seri `bkcmd` modu**: Varsayılan `bkcmd=2` yalnızca hataları bildirir. Her komutta açık `0x01` onayı için `bkcmd=3` gönderebilirsiniz.
 - **Türkçe karakter kodlaması**: Varsayılan `utf-8`'dir; fontunuza göre `encoding="cp1254"` kullanabilirsiniz.
-- **Güvenlik**: Toplu düzenleme öncesi `.HMI` dosyalarınızın yedeğini alın. Ayrıntılar için [SECURITY.md](SECURITY.md).
+- **Güvenlik**: Toplu düzenleme öncesi `.HMI` dosyalarınızın yedeğini alın, sunucuyu yalnızca güvendiğiniz yapay zekâ istemcileriyle çalıştırın (editör araçları yerel masaüstü arayüzü ve panoyu kullanır) ve `.env` dosyasını asla paylaşmayın.
 
 ## Geliştirme ve Test
 
