@@ -1,0 +1,36 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.coverage
+dist/
+.ruff_cache/
+*.egg-info/
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Nextion project & build artifacts
+*.hmi
+*.HMI
+*.tft
+*.TFT
+
+# Generated screenshots / temporary assets / logs / local demos
+demo/
+screenshots/
+assets_out/
+*.log
+.coverage.*
+htmlcov/
+build/
+Thumbs.db
+.DS_Store
+*.bak
+*.tmp
+
+# Editor / IDE settings
+.idea/
+.vscode/
